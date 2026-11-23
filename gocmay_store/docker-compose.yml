@@ -3,23 +3,25 @@ services:
   api:
     build: ./backend
     restart: unless-stopped
+
+    depends_on:
+      db:
+        condition: service_healthy
+
     environment:
       PORT: 3001
-      DATABASE_PATH: /app/data/gocmay.sqlite
       COOKIE_SECURE: "false"
       DB_HOST: db
       DB_PORT: 3306
       DB_NAME: gocmay
       DB_USER: gocmay_user
       DB_PASSWORD: ${MYSQL_PASSWORD:?Required}
-    volumes:
-      - gocmay_data:/app/data
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
       interval: 10s
       timeout: 5s
-      retries: 5
-      start_period: 10s
+      retries: 10
+      start_period: 40s
 
   web:
     build: ./frontend
@@ -44,9 +46,8 @@ services:
       test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u\"$$MYSQL_USER\" -D \"$$MYSQL_DATABASE\" -e 'SELECT 1' >/dev/null 2>&1"]
       interval: 10s
       timeout: 5s
-      retries: 15
-      start_period: 30s
+      retries: 10
+      start_period: 40s
 
 volumes:
-  gocmay_data:
   mysql_data:
