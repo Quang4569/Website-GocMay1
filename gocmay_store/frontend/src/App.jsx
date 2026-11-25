@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 const slides = [
-  { image: '/images/Tripoddulich.png', eyebrow: '01 / DÀNH CHO NHỮNG CHUYẾN ĐI', title: <>Giữ trọn góc nhìn.<br /><em>Đi xa hơn.</em></>, text: 'Một góc chụp vững vàng cho những ý tưởng đang chờ bạn khám phá.', category: 'tripod', tag: 'TRIPOD DU LỊCH', tone: 'lime' },
-  { image: '/images/tripod_mini_de_ban.png', eyebrow: '02 / NHỎ GỌN MỖI NGÀY', title: <>Góc nhỏ thôi.<br /><em>Ý tưởng thật lớn.</em></>, text: 'Từ bàn làm việc đến góc sáng tạo, bắt đầu với những điều vừa vặn.', category: 'tripod', tag: 'TRIPOD MINI', tone: 'blue' },
-  { image: '/images/tripod_quay_video.png', eyebrow: '03 / SÁNG TẠO THEO CÁCH CỦA BẠN', title: <>Mỗi khung hình<br /><em>đều đáng nhớ.</em></>, text: 'Tạo nên những thước phim mang dấu ấn rất riêng của bạn.', category: 'tripod', tag: 'TRIPOD QUAY VIDEO', tone: 'sand' },
-  { image: '/images/sac_du_phong_bac.png', eyebrow: '04 / NĂNG LƯỢNG LUÔN SẴN SÀNG', title: <>Thêm năng lượng.<br /><em>Thêm hành trình.</em></>, text: 'Một người bạn đồng hành gọn gàng cho những ngày di chuyển.', category: 'sac-du-phong', tag: 'SẠC DỰ PHÒNG BẠC', tone: 'blue' },
-  { image: '/images/sac_du_phong_den.png', eyebrow: '05 / GỌN GÀNG MÀ ĐẦY CẢM HỨNG', title: <>Điều hay không<br /><em>cần dừng lại.</em></>, text: 'Sẵn sàng cho nhịp sống bận rộn, theo cách thật tối giản.', category: 'sac-du-phong', tag: 'SẠC DỰ PHÒNG ĐEN', tone: 'sand' },
-  { image: '/images/sac_du_phong_trang.png', eyebrow: '06 / MANG THEO ĐIỀU CẦN THIẾT', title: <>Nhẹ nhàng đi.<br /><em>Trọn vẹn trải nghiệm.</em></>, text: 'Một thiết kế tinh gọn, giúp bạn luôn chủ động trên đường đi.', category: 'sac-du-phong', tag: 'SẠC DỰ PHÒNG TRẮNG', tone: 'lime' },
-  { image: '/images/may_anh_compact.png', eyebrow: '07 / NHỮNG KHOẢNH KHẮC NHỎ', title: <>Mang theo<br /><em>điều đáng nhớ.</em></>, text: 'Một chiếc máy ảnh nhỏ gọn cho những góc nhìn hằng ngày.', category: 'may-anh', tag: 'MÁY ẢNH COMPACT', tone: 'blue' },
-  { image: '/images/may_anh_DSLR.png', eyebrow: '08 / KHÁM PHÁ GÓC NHÌN', title: <>Mỗi khoảnh khắc<br /><em>một câu chuyện.</em></>, text: 'Bắt đầu hành trình ghi lại thế giới theo cách của bạn.', category: 'may-anh', tag: 'MÁY ẢNH DSLR', tone: 'sand' },
-  { image: '/images/may_anh_mirrorless.png', eyebrow: '09 / SẴN SÀNG SÁNG TẠO', title: <>Đi xa hơn<br /><em>với góc nhìn riêng.</em></>, text: 'Gợi ý cho những ngày bạn muốn mang theo cảm hứng.', category: 'may-anh', tag: 'MÁY ẢNH MIRRORLESS', tone: 'lime' }
+  { image: '/images/Tripoddulich.png',title: <>Giữ trọn góc nhìn.<br /><em>Đi xa hơn.</em></>, text: 'Một góc chụp vững vàng cho những ý tưởng đang chờ bạn khám phá.', category: 'tripod', tag: 'TRIPOD DU LỊCH', tone: 'lime' },
+  { image: '/images/tripod_mini_de_ban.png',title: <>Góc nhỏ thôi.<br /><em>Ý tưởng thật lớn.</em></>, text: 'Từ bàn làm việc đến góc sáng tạo, bắt đầu với những điều vừa vặn.', category: 'tripod', tag: 'TRIPOD MINI', tone: 'blue' },
+  { image: '/images/tripod_quay_video.png', title: <>Mỗi khung hình<br/><em>đều đáng nhớ.</em></>, text: 'Tạo nên những thước phim mang dấu ấn rất riêng của bạn.', category: 'tripod', tag: 'TRIPOD QUAY VIDEO', tone: 'sand' },
+  { image: '/images/sac_du_phong_bac.png', title: <>Thêm năng lượng.<br/><em>Thêm hành trình.</em></>, text: 'Một người bạn đồng hành gọn gàng cho những ngày di chuyển.', category: 'sac-du-phong', tag: 'SẠC DỰ PHÒNG BẠC', tone: 'blue' },
+  { image: '/images/sac_du_phong_den.png', title: <>Điều hay không<br/><em>cần dừng lại.</em></>, text: 'Sẵn sàng cho nhịp sống bận rộn, theo cách thật tối giản.', category: 'sac-du-phong', tag: 'SẠC DỰ PHÒNG ĐEN', tone: 'sand' },
+  { image: '/images/sac_du_phong_trang.png',title: <>Nhẹ nhàng đi<br /><em>Trọn vẹn trải nghiệm.</em></>, text: 'Một thiết kế tinh gọn, giúp bạn luôn chủ động trên đường đi.', category: 'sac-du-phong', tag: 'SẠC DỰ PHÒNG TRẮNG', tone: 'lime' },
+  { image: '/images/may_anh_compact.png', title: <>Mang theo<br /><em>điều đáng nhớ.</em></>, text: 'Một chiếc máy ảnh nhỏ gọn cho những góc nhìn hằng ngày.', category: 'may-anh', tag: 'MÁY ẢNH COMPACT', tone: 'blue' },
+  { image: '/images/may_anh_DSLR.png', title: <>Mỗi khoảnh khắc<br /><em>một câu chuyện.</em></>, text: 'Bắt đầu hành trình ghi lại thế giới theo cách của bạn.', category: 'may-anh', tag: 'MÁY ẢNH DSLR', tone: 'sand' },
+  { image: '/images/may_anh_mirrorless.png', title: <>Đi xa hơn<br /><em>với góc nhìn riêng.</em></>, text: 'Gợi ý cho những ngày bạn muốn mang theo cảm hứng.', category: 'may-anh', tag: 'MÁY ẢNH MIRRORLESS', tone: 'lime' }
 ];
 
 const categoryLabels = {
@@ -357,7 +357,6 @@ return list;
 
             <span>
               góc<span className="brand-accent">máy</span>
-              <small>CREATIVE GEAR</small>
             </span>
           </a>
 
@@ -452,13 +451,6 @@ return list;
 
               <h1>{current.title}</h1>
               <p>{current.text}</p>
-
-              <button
-                className="primary-button hero-cta"
-                onClick={() => browse(current.category)}
-              >
-                Khám phá ngay <Icon name="arrow" size={19} />
-              </button>
             </div>
 
             <div className="hero-art" aria-label={current.tag}>
@@ -747,17 +739,16 @@ return list;
 
           <p>
             Phụ kiện nhỏ, cảm hứng lớn.<br />
-            <span>Website demo · Sản phẩm, hình ảnh và giá chỉ để minh họa.</span>
+            <span>Trang thử nghiệm • Sản phẩm minh họa</span>
           </p>
 
           <button onClick={showOrders}>
-            Đơn hàng của tôi <Icon name="arrow" size={16} />
+             ĐẶT HÀNG <Icon name="arrow" size={16} />
           </button>
         </div>
 
         <div className="shell footer-bottom">
           <span>© GÓC MÁY / CREATIVE GEAR</span>
-          <span>MADE FOR CREATIVE DAYS ☺</span>
         </div>
       </footer>
 
