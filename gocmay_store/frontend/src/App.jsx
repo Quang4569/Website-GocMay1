@@ -10,13 +10,11 @@ const slides = [
   { image: '/images/may_anh_DSLR.png', title: <>Mỗi khoảnh khắc<br /><em>một câu chuyện.</em></>, text: 'Bắt đầu hành trình ghi lại thế giới theo cách của bạn.', category: 'may-anh', tag: 'MÁY ẢNH DSLR', tone: 'sand' },
   { image: '/images/may_anh_mirrorless.png', title: <>Đi xa hơn<br /><em>với góc nhìn riêng.</em></>, text: 'Gợi ý cho những ngày bạn muốn mang theo cảm hứng.', category: 'may-anh', tag: 'MÁY ẢNH MIRRORLESS', tone: 'lime' }
 ];
-
 const categoryLabels = {
   'tripod': 'TRIPOD',
   'sac-du-phong': 'SẠC DỰ PHÒNG',
   'may-anh': 'MÁY ẢNH'
 };
-
 const formatPrice = value => new Intl.NumberFormat('vi-VN').format(value) + ' ₫';
 const normalized = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
 function Icon({ name, size = 20, ...props }) {
@@ -354,9 +352,8 @@ return list;
             <span className="brand-mark">
               <span />
             </span>
-
             <span>
-              góc<span className="brand-accent">máy</span>
+              Góc<span className="brand-accent">máy</span>
             </span>
           </a>
 
@@ -709,23 +706,15 @@ return list;
           <div className="closing-inner">
             <div>
               <div className="eyebrow">GÓC MÁY / CREATIVE GEAR</div>
-
               <h2>
-                Để ý tưởng của bạn<br />
-                <em>luôn sẵn sàng.</em>
+                Mỗi khoảng khắc <br />
+                <em>đều đáng lưu giữ.</em>
               </h2>
-
-              <p>Bắt đầu từ những món đồ bạn yêu thích.</p>
-
-              <button onClick={() => browse('all')}>
-                Xem tất cả sản phẩm <Icon name="arrow" size={18} />
-              </button>
+              <p>Cùng Góc Máy sẵn sàng cho những hành trình sáng tạo.</p>
             </div>
-
-            <div className="closing-art">
-              <span>✳</span>
-              <p>MAKE ROOM<br />FOR GOOD IDEAS.</p>
-              <small>THINGS FOR YOUR EVERYDAY.</small>
+            <div className="closing-photos">
+               <img src="/images/may_anh_compact.png" alt="Máy ảnh" />
+                <img src="/images/tripod_mini_de_ban.png" alt ="Tripod mini"/>
             </div>
           </div>
         </section>
@@ -734,7 +723,7 @@ return list;
       <footer className="footer">
         <div className="shell footer-inner">
           <a href="#dau-trang" className="footer-brand">
-            gócmáy<span>✳</span>
+            Gócmáy
           </a>
 
           <p>
