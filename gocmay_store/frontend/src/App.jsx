@@ -485,9 +485,6 @@ return list;
               </div>
 
               <div className="slider-controls">
-                <span>
-                  0{slide + 1} <b>/</b> 0{slides.length}
-                </span>
 
                 <button
                   aria-label="Ảnh trước"
@@ -705,7 +702,7 @@ return list;
         <section className="closing shell">
           <div className="closing-inner">
             <div>
-              <div className="eyebrow">GÓC MÁY / CREATIVE GEAR</div>
+              <div className="eyebrow">GÓC MÁY</div>
               <h2>
                 Mỗi khoảng khắc <br />
                 <em>đều đáng lưu giữ.</em>
@@ -724,20 +721,36 @@ return list;
         <div className="shell footer-inner">
           <a href="#dau-trang" className="footer-brand">
             Gócmáy
+            <br/>Phụ kiện nhỏ,cảm hứng lớn 
           </a>
-
-          <p>
-            Phụ kiện nhỏ, cảm hứng lớn.<br />
-            <span>Trang thử nghiệm • Sản phẩm minh họa</span>
-          </p>
-
+              <div className="footer-links">
+          <div className="footer-column">
+            <h3>Sản phẩm</h3>
+            <ul>
+              <li>Tất cả sản phẩm</li>
+              <li>Tripod</li>
+              <li>Sạc dự phòng</li>
+              <li>Máy ảnh</li>
+              <li>Pocket</li>
+            </ul>
+          </div>
+          <div className="footer-column">
+            <h3>Hỗ trợ</h3>
+            <ul>
+              <li>Hướng dẫn đặt hàng</li>
+              <li>Vận chuyển</li>
+              <li>Đổi trả</li>
+              <li>Liên hệ</li>
+            </ul>
+          </div>
+          </div>
           <button onClick={showOrders}>
-             ĐẶT HÀNG <Icon name="arrow" size={16} />
+             Xem sản phẩm <Icon name="arrow" size={16} />
           </button>
         </div>
 
-        <div className="shell footer-bottom">
-          <span>© GÓC MÁY / CREATIVE GEAR</span>
+        <div className="shell footer-bottom">     
+          <span>© <b>2026</b> GÓC MÁY</span>
         </div>
       </footer>
 
@@ -775,7 +788,6 @@ return list;
               <p>{selected.description}</p>
               <strong className="modal-price">{formatPrice(selected.price)}</strong>
               <small>Giá tham khảo cho bản demo.</small>
-
               <button
                 className="primary-button"
                 onClick={() => {
@@ -810,7 +822,7 @@ return list;
             <div className="drawer-header">
               <div>
                 <span className="eyebrow dark-eyebrow">
-                  GÓC MÁY / CREATIVE GEAR
+                  GÓC MÁY 
                 </span>
 
                 <h2>
@@ -826,10 +838,9 @@ return list;
                             ? 'Tài khoản'
                             : authMode === 'register'
                               ? 'Tạo tài khoản'
-                              : 'Chào bạn trở lại'}
+                              : 'Rất vui được gặp lại bạn!'}
                 </h2>
               </div>
-
               <button
                 className="close-button"
                 aria-label="Đóng"
@@ -847,7 +858,6 @@ return list;
                       <span><Icon name="bag" size={30} /></span>
                       <h3>Giỏ hàng còn trống</h3>
                       <p>Chọn vài món bạn yêu thích nhé.</p>
-
                       <button onClick={() => {
                         setDrawer('');
                         browse('all');
@@ -877,7 +887,6 @@ return list;
                               </button>
 
                               <span>{item.quantity}</span>
-
                               <button
                                 aria-label={`Tăng ${item.name}`}
                                 onClick={() => changeQuantity(item.id, 1)}
@@ -922,7 +931,7 @@ return list;
                 <p>
                   {authMode === 'register'
                     ? 'Tạo tài khoản để lưu và xem lại đơn hàng.'
-                    : 'Đăng nhập để tiếp tục hành trình của bạn.'}
+                    : 'Đăng nhập để tiếp tục mua sắm.'}
                 </p>
 
                 {authMode === 'register' && (
@@ -1104,6 +1113,7 @@ return list;
                       setDrawer('');
                       browse('all');
                     }}>
+
                       Xem sản phẩm <Icon name="arrow" size={17} />
                     </button>
                   </div>

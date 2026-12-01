@@ -86,7 +86,7 @@ select{max-width:150px;height:36px;border:1px solid #e4e9e0;background:#fff;bord
 .product-details{padding:15px 2px 0}.product-category{font-size:9px;color:#a2ab9d;letter-spacing:1px;font-weight:700}.product-name{display:block;padding:0;border:0;background:none;font-weight:700;text-align:left;font-size:14px;color:#273225;margin:8px 0 12px}.product-name:hover{text-decoration:underline}.product-footer{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700}.product-footer button{width:32px;height:32px;background:#eff3e9;color:#3f563b;border:0;border-radius:50%;display:grid;place-items:center}.product-footer button:hover{background:#d9e9c3}
 .empty-state{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7b8675;font-size:13px}.empty-state strong{color:#293928}.empty-state button{border:0;background:transparent;text-decoration:underline;color:#536b4a}
 .closing{padding:90px 0}.closing-inner{min-height:275px;background:#e4ebd9;border-radius:9px;padding:52px 64px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}.closing h2{font:700 32px/1.2 Manrope,Arial,sans-serif;letter-spacing:-1.2px;margin:15px 0 10px}.closing p{font-size:12px;color:#758470}.closing button{margin-top:12px;padding:0;border:0;background:none;display:flex;align-items:center;gap:20px;color:#2d452d;font-size:12px;font-weight:700}.closing-art{position:relative;text-align:center;margin-right:8%;width:200px;height:200px;border:1px solid #b9caaa;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:none;r:#829778}.closing-art span{font-size:25px}.closing-art p{font:700 13px/1.35 Manrope,Arial,sans-serif;letter-spacing:1px}.closing-art small{font-size:7px;letter-spacing:1px}
-.footer{background:#273a29;color:#eff4e8}.footer-inner{padding:42px 0;display:flex;align-items:flex-start;gap:55px}.footer-brand{font:800 27px Manrope,Arial,sans-serif;letter-spacing:-1.5px}.footer-brand span{color:#b9d793;margin-left:5px}.footer-inner p{font-size:12px;line-height:1.7;margin:4px 0;color:#d3dfcf}.footer-inner p span{font-size:10px;color:#a0b29c}.footer-inner button{margin-left:auto;background:none;border:0;color:#e8f2df;display:flex;align-items:center;gap:16px;font-size:11px}.footer-bottom{padding:17px 0;border-top:1px solid rgba(255,255,255,.13);display:flex;justify-content:space-between;color:#9fb09c;font-size:9px;letter-spacing:1px}
+.footer{background:#273a29;color:#eff4e8}.footer-inner{padding:42px 0;display:flex;align-items:flex-start;gap:210px}.footer-brand{font:800 27px Manrope,Arial,sans-serif;letter-spacing:-1.5px}.footer-brand span{color:#b9d793;margin-left:5px}.footer-inner p{font-size:12px;line-height:1.7;margin:4px 0;color:#d3dfcf}.footer-inner p span{font-size:10px;color:#a0b29c}.footer-inner button{margin-left:auto;background:none;border:0;color:#e8f2df;display:flex;align-items:center;gap:16px;font-size:11px}.footer-bottom{padding:17px 0;border-top:1px solid rgba(255,255,255,.13);display:flex;justify-content:space-between;color:#9fb09c;font-size:9px;letter-spacing:1px}
 .toast{position:fixed;z-index:30;bottom:24px;left:50%;transform:translateX(-50%);background:#273b28;color:white;border-radius:5px;padding:13px 19px;display:flex;align-items:center;gap:10px;font-size:12px;box-shadow:0 10px 30px #0002;white-space:nowrap}
 .modal-layer,.drawer-layer{position:fixed;inset:0;background:rgba(18,28,18,.45);z-index:20}.modal-layer{display:grid;place-items:center;padding:20px}.product-modal{width:min(790px,100%);background:#fff;border-radius:9px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;position:relative}.modal-close{position:absolute;right:14px;top:14px;z-index:1}.modal-image{background:#f0f3ed;padding:25px;display:grid;place-items:center}.modal-image img{mix-blend-mode:multiply}.modal-copy{padding:58px 35px;display:flex;flex-direction:column;align-items:flex-start}.modal-copy h2{font:700 29px Manrope,Arial,sans-serif;letter-spacing:-1px;margin:15px 0}.modal-copy p{color:#7a8475;font-size:13px;line-height:1.7}.modal-price{font-size:20px;margin:15px 0 5px}.modal-copy small{color:#a3aa9d;font-size:10px;margin-bottom:25px}.modal-copy .primary-button{width:100%}
 .drawer{position:absolute;right:0;top:0;bottom:0;width:min(470px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-15px 0 60px #101d101a}.drawer-header{padding:29px 30px 25px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #edf0e9}.drawer-header h2{font:700 25px Manrope,Arial,sans-serif;letter-spacing:-1px;margin:9px 0 0}.close-button{background:#f2f5ef;color:#354330;border:0;border-radius:50%;width:36px;height:36px;display:grid;place-items:center}.close-button:hover{background:#e4ebde}.drawer-body{padding:25px 30px;overflow:auto;flex:1}.drawer-caption{font-size:12px;color:#909a89;margin:0 0 22px}.drawer-empty{margin:auto;padding:45px 15px;text-align:center;color:#83907e;display:flex;flex-direction:column;align-items:center}.drawer-empty>span{background:#eff4e9;color:#708a5f;border-radius:50%;width:65px;height:65px;display:grid;place-items:center}.drawer-empty h3{font:700 18px Manrope,Arial,sans-serif;color:#293827;margin:20px 0 0}.drawer-empty p{font-size:12px;line-height:1.6}.drawer-empty button{border:0;background:none;margin-top:14px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:#3e5d36}.drawer-empty.success{flex:1;justify-content:center}.drawer-empty.success strong{color:#2c412a}
@@ -213,7 +213,7 @@ select{max-width:150px;height:36px;border:1px solid #e4e9e0;background:#fff;bord
   .closing-inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 90px;
   }
 
   .closing-photos {
@@ -223,4 +223,24 @@ select{max-width:150px;height:36px;border:1px solid #e4e9e0;background:#fff;bord
     align-self: center;
   }
 }
+    .footer-links {                                 /* chỉnh khoảng cách cột dòng Hỗ trợ */
+      display: flex;
+      flex-wrap: wrap;
+      gap: 180px;
+    }
 
+    .footer-column h3 {
+      color: #f3f6ef;
+      font-size: 18px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-column li {
+      margin-top: 12px;
+      color: #dce7d8;
+    }
