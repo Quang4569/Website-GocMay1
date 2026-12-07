@@ -752,7 +752,34 @@ return list;
         <div className="shell footer-bottom">     
           <span>© <b>2026</b> GÓC MÁY</span>
         </div>
-      </footer>
+
+      <div className="footer-social">     {/* Nút icon liên hệ Zalo và Messenger */}
+      <a
+        className="zalo"
+        href="https://zalo.me/SO_DIEN_THOAI"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Liên hệ qua Zalo"
+      >
+      <img
+          src="https://cdn.simpleicons.org/zalo/ffffff"
+          alt=""
+      />
+      </a>
+      <a
+        className="messenger"
+        href="https://m.me/TEN_TRANG_FACEBOOK"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Liên hệ qua Messenger"
+      >
+        <img
+          src="https://cdn.simpleicons.org/messenger/ffffff"
+          alt=""
+        />
+      </a>
+    </div>
+    </footer>
 
       {notice && (
         <div className="toast" role="status">

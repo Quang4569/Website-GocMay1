@@ -244,3 +244,65 @@ select{max-width:150px;height:36px;border:1px solid #e4e9e0;background:#fff;bord
       margin-top: 12px;
       color: #dce7d8;
     }
+      /* Làm mốc để đặt icon theo footer */
+      .footer {
+        position: relative;
+      }
+
+      /* Hai icon ở mép phải footer */
+      .footer-social {
+        position: fixed;
+        right: 20px;
+        top: auto;
+        bottom: 20px;  /* Giữ cụm icon cố định theo khung nhìn trình duyệt*/
+        z-index: 15;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+      }
+
+      .footer-social a {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        animation: lac-icon 1.5s ease-in-out infinite;
+      }
+
+      .footer-social .zalo {
+        background: #0068ff;
+      }
+
+      .footer-social .messenger {
+        background: #7546e8;
+      }
+
+      .footer-social img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+      }
+      .footer-social a:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+  @keyframes lac-icon {
+  0%, 100% {
+    transform: rotate(-8deg);                    /* Icon chuyển động liên tục qua lại */
+  }
+
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+    @media (prefers-reduced-motion: reduce) {
+      .footer-social a {
+        animation: none;
+      }
+    }
