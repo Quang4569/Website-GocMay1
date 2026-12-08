@@ -512,7 +512,7 @@ return list;
               <h2 id="category-heading">Hôm nay bạn tìm gì?</h2>
             </div>
 
-            <span className="section-note">01 — DANH MỤC</span>
+            {/*<span className="section-note">01 — DANH MỤC</span>*/}
           </div>
           
           <div className="category-grid">
@@ -521,7 +521,7 @@ return list;
            onClick={() => browse('tripod')}
        > 
         <span className="category-copy">
-        <small>01 / GÓC SÁNG TẠO</small>
+        {/*<small>01 / GÓC SÁNG TẠO</small>*/}
         <strong>Tripod</strong>
         <span>Khám phá <Icon name="arrow" size={16} /></span>
         </span>
@@ -535,7 +535,7 @@ return list;
     onClick={() => browse('sac-du-phong')}
   >
     <span className="category-copy">
-      <small>02 / LUÔN SẴN SÀNG</small>
+      {/*<small>02 / LUÔN SẴN SÀNG</small>*/}
       <strong>Sạc dự phòng</strong>
       <span>Khám phá <Icon name="arrow" size={16} /></span>
     </span>
@@ -549,7 +549,7 @@ return list;
     onClick={() => browse('may-anh')}
   >
     <span className="category-copy">
-      <small>03 / GÓC NHÌN MỚI</small>
+      {/*<small>03 / GÓC NHÌN MỚI</small>*/}
       <strong>Máy ảnh</strong>
       <span>Khám phá <Icon name="arrow" size={16} /></span>
     </span>
@@ -563,7 +563,7 @@ return list;
     onClick={() => browse('pocket')}
   >
     <span className="category-copy">
-      <small>04 / GÓC QUAY DI ĐỘNG</small>
+      {/*<small>04 / GÓC QUAY DI ĐỘNG</small>*/}
       <strong>Pocket</strong>
       <span>Khám phá <Icon name="arrow" size={16} /></span>
     </span>
@@ -625,7 +625,7 @@ return list;
 
           <div className="result-row">
             <span>{loading ? 'Đang tải sản phẩm…' : `${visible.length} sản phẩm`}</span>
-            <span>GIÁ THAM KHẢO</span>
+            {/*<span>GIÁ THAM KHẢO</span>*/}
           </div>
 
           {loadError && (
@@ -658,7 +658,7 @@ return list;
                   onClick={() => setSelected(product)}
                   aria-label={`Xem ${product.name}`}
                 >
-                  <span className="product-label">{product.label}</span>
+                  {/*<span className="product-label">{product.label}</span>*/}  {/*xóa label trên sản phẩm cùa website*/}
 
                   <img
                     src={product.image}
@@ -672,9 +672,9 @@ return list;
                 </button>
 
                 <div className="product-details">
-                  <div className="product-category">
-                    {categoryLabels[product.category] || product.category}
-                  </div>
+                  {/*<div className="product-category">
+                    {categoryLabels[product.category] || product.category}  {/* Xóa lable category trên sản phẩm của websire}
+                  </div>*/}
 
                   <button
                     className="product-name"
