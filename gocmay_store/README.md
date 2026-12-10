@@ -68,3 +68,5 @@ React lấy danh mục và gửi yêu cầu đăng nhập, đặt hàng tới AP
 - Các lệnh tạo dữ liệu ban đầu dùng `INSERT OR IGNORE` để tránh ghi đè dữ liệu khi khởi động lại. Vì vậy, nếu sửa giá/tên trong mảng sau khi đã chạy, cần cập nhật trực tiếp cơ sở dữ liệu, hoặc xóa volume **sau khi sao lưu** nếu chấp nhận mất mọi tài khoản và đơn hàng; chỉ build lại sẽ không cập nhật các dòng đã có.
 
 Khi triển khai thực tế cần thiết lập HTTPS, bật `COOKIE_SECURE=true`, bổ sung bảo vệ chống spam/thử mật khẩu, kiểm soát tồn kho, quản trị, thanh toán, vận chuyển, sao lưu và kiểm thử bảo mật phù hợp.
+
+Đây là thay đổi thử nghiệm trên nhánh test-chuc-nang.
