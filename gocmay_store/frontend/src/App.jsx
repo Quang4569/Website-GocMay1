@@ -602,7 +602,6 @@ return list;
 
               <label>
                 <span className="sr-only">Lọc theo giá</span>
-
                 <select value={price} onChange={e => setPrice(e.target.value)}>
                   <option value="all">Mọi mức giá</option>
                   <option value="under-500">Dưới 500.000₫</option>
@@ -756,7 +755,7 @@ return list;
       <div className="footer-social">     {/* Nút icon liên hệ Zalo và Messenger */}
       <a
         className="zalo"
-        href="https://zalo.me/SO_DIEN_THOAI"
+        href="https://zalo.me/0395581820"           
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Liên hệ qua Zalo"
@@ -768,7 +767,7 @@ return list;
       </a>
       <a
         className="messenger"
-        href="https://m.me/TEN_TRANG_FACEBOOK"
+        href="https://www.facebook.com/messages/t/452534554610369"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Liên hệ qua Messenger"
