@@ -338,7 +338,7 @@ return list;
 
   return (
     <>
-      <div className="announcement">
+      <div className="announcement" id="trang-chu">                       {/* Thêm lien kết đến đẩu trang trang home khi bấm vào Footer*/}
         <span className="announce-dot" />
         CHÀO MỪNG ĐẾN GÓC MÁY -NƠI Ý TƯỞNG SÁNG TẠO BẮT ĐẦU    
       </div>
@@ -718,7 +718,7 @@ return list;
 
       <footer className="footer">
         <div className="shell footer-inner">
-          <a href="#dau-trang" className="footer-brand">
+          <a href="/#trang-chu" className="footer-brand">                {/* Thêm liên kết về đầu trang trang home khi bấm vào Footer */}
             Gócmáy
             <br/>Phụ kiện nhỏ,cảm hứng lớn 
           </a>
@@ -726,11 +726,64 @@ return list;
           <div className="footer-column">
             <h3>Sản phẩm</h3>
             <ul>
-              <li>Tất cả sản phẩm</li>
-              <li>Tripod</li>
-              <li>Sạc dự phòng</li>
-              <li>Máy ảnh</li>
-              <li>Pocket</li>
+              <li>
+                <a
+                  href="#san-pham"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    browse('all');
+                  }}
+                >
+                  Tất cả sản phẩm
+                </a>
+              </li>
+             <li>
+              <a                                                 //Thêm liên vào footer để chuyển đến phần danh mục
+                    href="#Tripod"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      browse('tripod');
+                    }}
+                  >
+                    Tripod
+                  </a>
+                </li>
+              
+              <li>
+              <a
+                    href="#sac-du-phong"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      browse('sac-du-phong');
+                    }}
+                  >
+                    Sạc dự phòng
+                  </a>
+                </li>
+
+              <li>
+              <a
+                    href="#May-anh"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      browse('may-anh');
+                    }}
+                  >
+                    Máy ảnh
+                  </a>
+                </li>
+
+               <li>
+              <a
+                    href="#Pocket"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      browse('pocket');
+                    }}
+                  >
+                    Pocket
+                  </a>
+                </li>              
             </ul>
           </div>
           <div className="footer-column">
