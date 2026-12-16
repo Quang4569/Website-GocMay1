@@ -377,6 +377,14 @@ return list;
              <a href="#san-pham" onClick={() => setCategory('pocket')}>
               Pocket
             </a> 
+               <a
+                  href="https://zalo.me/0395581820"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Liên hệ
+                </a>
+
            
           </nav>
 
@@ -789,10 +797,13 @@ return list;
           <div className="footer-column">
             <h3>Hỗ trợ</h3>
             <ul>
-              <li>Hướng dẫn đặt hàng</li>
+              <li>
+                <a href="/huong-dan-dat-hang.html">      {/* Thêm liên kết vào phần footer link */}
+                  Hướng dẫn đặt hàng
+                </a>
+              </li>
               <li>Vận chuyển</li>
               <li>Đổi trả</li>
-              <li>Liên hệ</li>
             </ul>
           </div>
           </div>
