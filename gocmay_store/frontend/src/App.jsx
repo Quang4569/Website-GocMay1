@@ -802,8 +802,12 @@ return list;
                   Hướng dẫn đặt hàng
                 </a>
               </li>
-              <li>Vận chuyển</li>
-              <li>Đổi trả</li>
+              <li>
+                <a href="/van-chuyen.html">Vận chuyển</a>
+              </li>
+              <li>
+                <a href="/doi-tra.html">Đổi trả</a>
+              </li>
             </ul>
           </div>
           </div>
