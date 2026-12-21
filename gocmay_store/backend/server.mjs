@@ -12,7 +12,7 @@ import {
 // Database schema and existing records must be migrated
 // from SQLite before starting this API.
 // No automatic product seeding.
-const port = Number(process.env.PORT || 3001);
+const port = Number(process.env.PORT || 3001);                     // Cổng khai báo của Node.js API
 
 for (const key of ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME']) {
   if (!process.env[key]) {
@@ -20,9 +20,9 @@ for (const key of ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME']) {
   }
 }
 
-const pool = mysql.createPool({
+const pool = mysql.createPool({                                    // Tạo kết nối database vs MySQL server 
   host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT || 3306),
+  port: Number(process.env.DB_PORT || 3306),                     
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
