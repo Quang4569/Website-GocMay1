@@ -812,7 +812,7 @@ return list;
           </div>
           </div>
           <button onClick={showOrders}>
-             Xem sản phẩm <Icon name="arrow" size={16} />
+             <b>Mua sắm ngay</b> 
           </button>
         </div>
 
@@ -1186,7 +1186,7 @@ return list;
                 <p>Đây là đơn hàng thử và sẽ không được giao thực tế.</p>
 
                 <button onClick={showOrders}>
-                  Xem đơn hàng <Icon name="arrow" size={17} />
+                  Mua sắm ngay
                 </button>
               </div>
             )}
@@ -1208,7 +1208,7 @@ return list;
                       browse('all');
                     }}>
 
-                      Xem sản phẩm <Icon name="arrow" size={17} />
+                      Mua sắm ngay <Icon name="arrow" size={17} />
                     </button>
                   </div>
                 )}
