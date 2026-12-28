@@ -1,0 +1,52 @@
+.gm-page {
+  width: min(90%, 1380px);
+  margin: auto;
+  padding: 32px 0 72px;
+  min-height: 85vh;
+}
+.gm-trail, .gm-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+  color: #53634e;
+}
+.gm-trail { margin-bottom: 32px }
+.gm-page a:hover { text-decoration: underline }
+.gm-detail {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 100px);
+}
+.gm-photo {
+  background: #eef2ec;
+  height: clamp(440px, 68vh, 760px);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  grid-template: 100% / 100%;
+}
+.gm-photo img { width: 88%; height: 88%; object-fit: contain }
+.gm-info { min-width: 0; overflow-wrap: anywhere }
+.gm-info h1 {
+  margin: 18px 0;
+  font-size: clamp(32px, 4vw, 60px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+.gm-info p { color: #53634e; line-height: 1.75; font-size: 18px }
+.gm-info strong { display: block; font-size: clamp(26px, 3vw, 36px); margin-top: 32px }
+.gm-info small { display: block; color: #586552; margin: 6px 0 28px }
+.gm-info .primary-button { width: 100%; display: flex;  justify-content: center;}
+.gm-back { display: block; text-align: center; padding: 20px 0 }
+.gm-links { padding-top: 20px; border-top: 1px solid #dde3da; gap: 24px }
+@media (max-width: 760px) {
+  .gm-detail { grid-template-columns: 100%; gap: 26px }
+  .gm-photo { height: min(85vw, 460px) }
+  .gm-page { padding: 20px 0 48px }
+  .gm-trail { margin-bottom: 20px; gap: 8px }
+  .gm-info p { font-size: 16px }
+}

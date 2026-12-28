@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import './product-detail.css';
 const slides = [
   { image: '/images/Tripoddulich.png',title: <>Giữ trọn góc nhìn.<br /><em>Đi xa hơn.</em></>, text: 'Một góc chụp vững vàng cho những ý tưởng đang chờ bạn khám phá.', category: 'tripod', tag: 'TRIPOD DU LỊCH', tone: 'lime' },
   { image: '/images/tripod_mini_de_ban.png',title: <>Góc nhỏ thôi.<br /><em>Ý tưởng thật lớn.</em></>, text: 'Từ bàn làm việc đến góc sáng tạo, bắt đầu với những điều vừa vặn.', category: 'tripod', tag: 'TRIPOD MINI', tone: 'blue' },
@@ -15,7 +16,7 @@ const categoryLabels = {
   'sac-du-phong': 'SẠC DỰ PHÒNG',
   'may-anh': 'MÁY ẢNH'
 };
-const formatPrice = value => new Intl.NumberFormat('vi-VN').format(value) + ' ₫';
+const formatPrice = value => new Intl.NumberFormat('vi-VN').format(value); 
 const normalized = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
 function Icon({ name, size = 20, ...props }) {
   const paths = {
@@ -98,7 +99,36 @@ export default function App() {
   const [drawer, setDrawer] = useState('');
   const [authMode, setAuthMode] = useState('login');
   const [afterAuth, setAfterAuth] = useState('');
-  const [selected, setSelected] = useState(null);
+  // Đường dẫn trang chi tiết, ví dụ /#/san-pham/12
+  const [hash, setHash] = useState(() => window.location.hash);
+  const detail = hash.startsWith('#/san-pham/');
+  const selected = detail && products.find(item =>
+    encodeURIComponent(String(item.id)) === hash.slice('#/san-pham/'.length)
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      setHash(window.location.hash);
+      setDrawer('');
+    };
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+
+  useEffect(() => {
+    if (detail || hash === '#dau-trang') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (hash === '#san-pham') {
+      document.getElementById('san-pham')?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, [hash, detail, loading]);
+
+  useEffect(() => {
+    if (!selected) return;
+    const original = document.title;
+    document.title = selected.name + ' | Góc Máy';
+    return () => { document.title = original; };
+  }, [selected]);
   const [orders, setOrders] = useState([]);
   const [ordersError, setOrdersError] = useState('');
   const [authError, setAuthError] = useState('');
@@ -138,7 +168,6 @@ export default function App() {
     const onKey = event => {
       if (event.key === 'Escape') {
         setDrawer('');
-        setSelected(null);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -192,7 +221,8 @@ return list;
     setCategory(value);
     setQuery('');
     setPrice('all');
-    document.getElementById('san-pham')?.scrollIntoView({ behavior: 'smooth' });
+    if (detail) window.location.hash = 'san-pham';
+    else document.getElementById('san-pham')?.scrollIntoView({ behavior: 'smooth' });
   };
   const addToCart = item => {
     setCart(old =>
@@ -404,7 +434,8 @@ return list;
                 onKeyDown={(e) => {
                  if (e.key === 'Enter') {
                  e.preventDefault();
-                 document.getElementById('san-pham')?.scrollIntoView({
+                 if (detail) window.location.hash = 'san-pham';
+                 else document.getElementById('san-pham')?.scrollIntoView({
                  behavior: 'smooth',
                  block: 'start'
             });
@@ -432,7 +463,44 @@ return list;
           </div>
         </div>
       </header>
-
+                     {/* Page chi tiết thông tin đặt hàng của website */}
+      {detail ? (
+        <main className="gm-page">
+          <nav aria-label="Đường dẫn" className="gm-trail">
+            <a href="#dau-trang">Trang chủ</a> {/* <a href="#san-pham">Sản phẩm</a>*/}
+            {selected && <span aria-current="page">/{selected.name}</span>}
+          </nav>
+          {selected ? (
+            <article className="gm-detail">
+              <div className="gm-photo">
+                <img src={selected.image} alt={selected.name} />
+              </div>
+              <div className="gm-info">
+                <div className="eyebrow dark-eyebrow">
+                  GÓC MÁY {/*/ *{categoryLabels[selected.category] || selected.category || 'Sản phẩm'}*/} {/* lấy đi kèm sẹt vs sản phẩm*/}
+                </div>
+                <h1>{selected.name}</h1>
+                <p>{selected.description}</p>
+                <strong>{formatPrice(selected.price)}</strong>
+                <small><b>Giá niêm yết </b></small>
+                <button className="primary-button" onClick={() => addToCart(selected)}>
+                  <b>Thêm vào giỏ</b>{/*<Icon name="plus" size={20} />*/}
+                </button>
+                {/*<a className="gm-back" href="#san-pham">← Quay lại danh sách sản phẩm</a>*/}
+                <div className="gm-links">
+                  {/*<a href="/van-chuyen.html">Vận chuyển ↗</a>*/}
+                  {/*<a href="/doi-tra.html">Đổi trả ↗</a>*/}
+                </div>
+              </div>
+            </article>
+          ) : (
+            <section role="status">
+              <h1>{loading ? 'Đang tải sản phẩm…' : loadError || 'Không tìm thấy sản phẩm'}</h1>
+              <a href="#san-pham">← Xem danh sách sản phẩm</a>
+            </section>
+          )}
+        </main>
+      ) : (
       <main id="dau-trang">
         <section
           className="hero shell"
@@ -660,9 +728,9 @@ return list;
           <div className="product-grid">
             {visible.map(product => (
               <article className="product-card" key={product.id}>
-                <button
+                <a
                   className="product-image"
-                  onClick={() => setSelected(product)}
+                  href={`#/san-pham/${encodeURIComponent(String(product.id))}`}
                   aria-label={`Xem ${product.name}`}
                 >
                   {/*<span className="product-label">{product.label}</span>*/}  {/*xóa label trên sản phẩm cùa website*/}
@@ -676,19 +744,19 @@ return list;
                   <span className="image-arrow">
                     <Icon name="arrow" size={18} />
                   </span>
-                </button>
+                </a>
 
                 <div className="product-details">
                   {/*<div className="product-category">
                     {categoryLabels[product.category] || product.category}  {/* Xóa lable category trên sản phẩm của websire}
                   </div>*/}
 
-                  <button
+                  <a
                     className="product-name"
-                    onClick={() => setSelected(product)}
+                    href={`#/san-pham/${encodeURIComponent(String(product.id))}`}
                   >
                     {product.name}
-                  </button>
+                  </a>
 
                   <div className="product-footer">
                     <span>{formatPrice(product.price)}</span>
@@ -723,6 +791,7 @@ return list;
           </div>
         </section>
       </main>
+      )}
 
       <footer className="footer">
         <div className="shell footer-inner">
@@ -852,47 +921,6 @@ return list;
         <div className="toast" role="status">
           <Icon name="check" size={17} />
           {notice}
-        </div>
-      )}
-
-      {selected && (
-        <div className="modal-layer" onClick={() => setSelected(null)}>
-          <section
-            className="product-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Chi tiết ${selected.name}`}
-            onClick={e => e.stopPropagation()}
-          >
-            <button
-              className="close-button modal-close"
-              aria-label="Đóng"
-              onClick={() => setSelected(null)}
-            >
-              <Icon name="close" />
-            </button>
-
-            <div className="modal-image">
-              <img src={selected.image} alt={selected.name} />
-            </div>
-
-            <div className="modal-copy">
-              <div className="eyebrow dark-eyebrow">SẢN PHẨM MINH HỌA</div>
-              <h2>{selected.name}</h2>
-              <p>{selected.description}</p>
-              <strong className="modal-price">{formatPrice(selected.price)}</strong>
-              <small>Giá tham khảo cho bản demo.</small>
-              <button
-                className="primary-button"
-                onClick={() => {
-                  addToCart(selected);
-                  setSelected(null);
-                }}
-              >
-                Thêm vào giỏ <Icon name="plus" size={18} />
-              </button>
-            </div>
-          </section>
         </div>
       )}
 

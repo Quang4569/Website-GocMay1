@@ -1759,11 +1759,11 @@ select {
 
   .product-modal {
     grid-template-columns: 1fr;
-    max-width: 360px;
-    max-height: 90vh;
-    overflow: auto
+    width: 95vw;
+    height: 95vh;
+    max-width: none;
+    max-height: none;
   }
-
   .modal-image {
     height: 210px
   }
