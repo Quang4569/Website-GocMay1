@@ -599,13 +599,12 @@ return list;
         <span className="category-copy">
         {/*<small>01 / GÓC SÁNG TẠO</small>*/}
         <strong>Tripod</strong>
-        <span>Khám phá <Icon name="arrow" size={16} /></span>
+        <span>Khám phá {/*<Icon name="arrow" size={16} />*/}</span>      
         </span>
 
          <img src="/images/Tripoddulich.png" alt="" />
           <span className="category-circle" />
           </button>
-
        <button
     className="category-card category-power"
     onClick={() => browse('sac-du-phong')}
@@ -613,7 +612,7 @@ return list;
     <span className="category-copy">
       {/*<small>02 / LUÔN SẴN SÀNG</small>*/}
       <strong>Sạc dự phòng</strong>
-      <span>Khám phá <Icon name="arrow" size={16} /></span>
+      <span>Khám phá {/*<Icon name="arrow" size={16} />*/}</span>
     </span>
 
     <img src="/images/sac_du_phong_bac.png" alt="" />
@@ -627,7 +626,7 @@ return list;
     <span className="category-copy">
       {/*<small>03 / GÓC NHÌN MỚI</small>*/}
       <strong>Máy ảnh</strong>
-      <span>Khám phá <Icon name="arrow" size={16} /></span>
+      <span>Khám phá {/*<Icon name="arrow" size={16} />*/}</span>
     </span>
 
     <img src="/images/may_anh_mirrorless.png" alt="" />
@@ -641,7 +640,7 @@ return list;
     <span className="category-copy">
       {/*<small>04 / GÓC QUAY DI ĐỘNG</small>*/}
       <strong>Pocket</strong>
-      <span>Khám phá <Icon name="arrow" size={16} /></span>
+      <span>Khám phá {/*<Icon name="arrow" size={16} />*/}</span>
     </span>
 
     <img src="/images/pocket 2.webp" alt="" />
