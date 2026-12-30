@@ -370,7 +370,7 @@ return list;
     <>
       <div className="announcement" id="trang-chu">                       {/* Thêm lien kết đến đẩu trang trang home khi bấm vào Footer*/}
         <span className="announce-dot" />
-        CHÀO MỪNG ĐẾN GÓC MÁY -NƠI Ý TƯỞNG SÁNG TẠO BẮT ĐẦU    
+        <b>CHÀO MỪNG ĐẾN GÓC MÁY -NƠI Ý TƯỞNG SÁNG TẠO BẮT ĐẦU</b>
       </div>
       <header className="header">
         <div className="header-main shell">
@@ -484,7 +484,7 @@ return list;
                 <strong>{formatPrice(selected.price)}</strong>
                 <small><b>Giá niêm yết </b></small>
                 <button className="primary-button" onClick={() => addToCart(selected)}>
-                  <b>Thêm vào giỏ</b>{/*<Icon name="plus" size={20} />*/}
+                  <b>Thêm vào giỏ hàng </b>{/*<Icon name="plus" size={20} />*/}
                 </button>
                 {/*<a className="gm-back" href="#san-pham">← Quay lại danh sách sản phẩm</a>*/}
                 <div className="gm-links">
@@ -1040,7 +1040,7 @@ return list;
                     <p>Giá tham khảo; đây là đơn hàng thử.</p>
 
                     <button className="primary-button full-width" onClick={proceed}>
-                      Tiếp tục đặt hàng <Icon name="arrow" size={19} />
+                      Tiếp tục đặt hàng {/*<Icon name="arrow" size={19} />*/}
                     </button>
                   </div>
                 )}

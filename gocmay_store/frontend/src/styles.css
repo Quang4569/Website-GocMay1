@@ -83,7 +83,7 @@ img {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  font-size: 9px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: 1.45px;
   text-align: center
@@ -96,10 +96,11 @@ img {
 }
 
 .announce-dot {
-  width: 5px;
+  width: 10px;
   height: 5px;
   border-radius: 50%;
   background: #d0e999
+  
 }
 
 .header {

@@ -1,5 +1,5 @@
 
-services:
+services:                                     #Cấu hình và quản lý môi trường chạy các dịch vụ
   api:
     build: ./backend
     restart: unless-stopped
@@ -8,7 +8,7 @@ services:
       db:
         condition: service_healthy
 
-    environment:
+    environment:  #Cấu hình biến môi trường Backend
       PORT: 3001
       COOKIE_SECURE: "false"
       DB_HOST: db
@@ -16,17 +16,17 @@ services:
       DB_NAME: gocmay
       DB_USER: gocmay_user
       DB_PASSWORD: ${MYSQL_PASSWORD:?Required}
-    healthcheck:
+    healthcheck:         # Kiểm tra trạng thái hoạt động API
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 40s
 
-  web:
+  web:                           
     build: ./frontend
     restart: unless-stopped
-    ports:
+    ports:        # Cấu hình cổng truy cập website.
       - "8080:80"
     depends_on:
       api:
@@ -40,8 +40,8 @@ services:
       MYSQL_DATABASE: gocmay
       MYSQL_USER: gocmay_user
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Required}
-    volumes:
-      - mysql_data:/var/lib/mysql
+    volumes:                               # Lưu trữ dữ liệu MySQL bằng Docker volume
+      - mysql_data:/var/lib/mysql         
     healthcheck:
       test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u\"$$MYSQL_USER\" -D \"$$MYSQL_DATABASE\" -e 'SELECT 1' >/dev/null 2>&1"]
       interval: 10s
@@ -49,5 +49,7 @@ services:
       retries: 10
       start_period: 40s
 
+    # ================= DOCKER VOLUMES =================
+    # Khai báo vùng lưu trữ dữ liệu MySQL lâu dài.
 volumes:
   mysql_data:
